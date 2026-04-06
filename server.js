@@ -2,6 +2,7 @@ const http = require("http");
 const fs = require("fs");
 const path = require("path");
 const os = require("os");
+const QRCode = require("qrcode");
 
 const PORT = Number(process.env.PORT || 5173);
 const HOST = "0.0.0.0";
@@ -134,7 +135,7 @@ function getPublicIps() {
   return [...new Set(list)];
 }
 
-function buildSnapshot() {
+function buildSnapshot(req) {
   const players = Object.values(state.players).sort((a, b) => {
     return (b.score || 0) - (a.score || 0) || (a.joinedAt || 0) - (b.joinedAt || 0);
   });
@@ -150,15 +151,32 @@ function buildSnapshot() {
     playerCount: players.length,
     submittedCount: currentAnswers.length,
     updatedAt: state.updatedAt,
-    joinUrls: getJoinUrls()
+    joinUrls: getJoinUrls(req)
   };
 }
 
-function getJoinUrls() {
+function getJoinUrls(req) {
   if (BASE_URL) {
     return [BASE_URL];
   }
+  const requestUrl = getRequestBaseUrl(req);
+  if (requestUrl) {
+    return [requestUrl];
+  }
   return getPublicIps().map((ip) => `http://${ip}:${PORT}/`);
+}
+
+function getRequestBaseUrl(req) {
+  if (!req || !req.headers) {
+    return "";
+  }
+  const host = req.headers["x-forwarded-host"] || req.headers.host;
+  if (!host) {
+    return "";
+  }
+  const protoHeader = req.headers["x-forwarded-proto"];
+  const protocol = protoHeader ? String(protoHeader).split(",")[0].trim() : "http";
+  return `${protocol}://${host}`;
 }
 
 function ensurePlayer(name, playerId) {
@@ -280,7 +298,34 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (req.method === "GET" && url.pathname === "/api/state") {
-    json(res, 200, { ok: true, snapshot: buildSnapshot() });
+    json(res, 200, { ok: true, snapshot: buildSnapshot(req) });
+    return;
+  }
+
+  if (req.method === "GET" && url.pathname === "/api/qrcode") {
+    try {
+      const text = String(url.searchParams.get("text") || "").trim();
+      if (!text) {
+        throw new Error("缺少二维码内容");
+      }
+      const png = await QRCode.toBuffer(text, {
+        type: "png",
+        width: 280,
+        margin: 1,
+        color: {
+          dark: "#3a2214",
+          light: "#fffdf8"
+        }
+      });
+      res.writeHead(200, {
+        "Content-Type": "image/png",
+        "Content-Length": png.length,
+        "Cache-Control": "no-store"
+      });
+      res.end(png);
+    } catch (error) {
+      json(res, 400, { ok: false, message: error.message || String(error) });
+    }
     return;
   }
 
@@ -289,7 +334,7 @@ const server = http.createServer(async (req, res) => {
       const body = await readBody(req);
       const playerId = body.playerId || createId("player");
       const player = ensurePlayer(body.name, playerId);
-      json(res, 200, { ok: true, player, snapshot: buildSnapshot() });
+      json(res, 200, { ok: true, player, snapshot: buildSnapshot(req) });
     } catch (error) {
       json(res, 400, { ok: false, message: error.message || String(error) });
     }
@@ -300,7 +345,7 @@ const server = http.createServer(async (req, res) => {
     try {
       const body = await readBody(req);
       submitAnswer(body.playerId, body.answer);
-      json(res, 200, { ok: true, snapshot: buildSnapshot() });
+      json(res, 200, { ok: true, snapshot: buildSnapshot(req) });
     } catch (error) {
       json(res, 400, { ok: false, message: error.message || String(error) });
     }
@@ -319,7 +364,7 @@ const server = http.createServer(async (req, res) => {
       else if (action === "lobby") setPhase("lobby");
       else if (action === "reset") resetClassroom();
       else throw new Error("未知操作");
-      json(res, 200, { ok: true, snapshot: buildSnapshot() });
+      json(res, 200, { ok: true, snapshot: buildSnapshot(req) });
     } catch (error) {
       json(res, 400, { ok: false, message: error.message || String(error) });
     }
