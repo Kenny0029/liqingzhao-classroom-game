@@ -1,0 +1,15 @@
+{
+  "name": "liqingzhao-classroom-game",
+  "version": "1.0.0",
+  "private": true,
+  "description": "穿越之我是李清照 - 可部署到 Render 的课堂互动游戏",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "check": "node --check server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

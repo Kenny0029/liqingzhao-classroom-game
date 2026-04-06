@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: liqingzhao-classroom-game
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 20

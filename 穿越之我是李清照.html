@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>穿越之我是李清照</title>
+  <style>
+    :root {
+      --bg: #f6efe4;
+      --card: rgba(255, 251, 245, 0.92);
+      --ink: #2d241e;
+      --muted: #7f6b5b;
+      --accent: #9f4d2a;
+      --accent-2: #763116;
+      --line: rgba(82, 58, 44, 0.14);
+      --good: #245f43;
+      --bad: #92433d;
+      --shadow: 0 18px 44px rgba(78, 52, 36, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(200, 155, 86, 0.22), transparent 28%),
+        linear-gradient(180deg, #faf5ee 0%, #f3eadf 100%);
+    }
+
+    .wrap {
+      width: min(1100px, calc(100vw - 24px));
+      margin: 0 auto;
+      padding: 18px 0 40px;
+    }
+
+    .hero, .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(30px, 5vw, 48px);
+      line-height: 1.1;
+    }
+
+    .sub {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    .switch {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .card {
+      padding: 18px;
+    }
+
+    .title {
+      margin: 0 0 14px;
+      font-size: 18px;
+    }
+
+    .big-question {
+      padding: 18px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, #fffdf9 0%, #fbf2e7 100%);
+      border: 1px solid var(--line);
+      margin-bottom: 14px;
+    }
+
+    .big-question h2 {
+      margin: 0 0 10px;
+      font-size: clamp(22px, 4vw, 34px);
+      line-height: 1.45;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .single { grid-template-columns: 1fr; }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    input, textarea {
+      width: 100%;
+      border: 1px solid rgba(82, 58, 44, 0.16);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 15px;
+      background: #fffdf9;
+      color: var(--ink);
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+
+    .light {
+      background: rgba(159, 77, 42, 0.12);
+      color: var(--accent-2);
+    }
+
+    .line {
+      background: transparent;
+      color: var(--accent-2);
+      border: 1px solid rgba(159, 77, 42, 0.22);
+    }
+
+    .btns {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .status {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(199, 160, 93, 0.14);
+      color: #7c5820;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .good {
+      background: rgba(36, 95, 67, 0.12);
+      color: var(--good);
+    }
+
+    .bad {
+      background: rgba(146, 67, 61, 0.12);
+      color: var(--bad);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .stat {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 14px;
+      background: rgba(255,255,255,0.72);
+    }
+
+    .stat strong {
+      display: block;
+      margin-top: 6px;
+      font-size: 28px;
+    }
+
+    .ranking {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .ranking li {
+      display: grid;
+      grid-template-columns: 48px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .no {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(199, 160, 93, 0.18);
+      font-weight: 700;
+      color: #7d581f;
+    }
+
+    .score {
+      font-weight: 700;
+      color: var(--accent-2);
+    }
+
+    .hidden { display: none !important; }
+
+    img.qr {
+      width: 220px;
+      max-width: 100%;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 10px;
+      display: block;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .grid, .row, .stats { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>穿越之我是李清照</h1>
+      <p class="sub">这一版可以作为独立服务部署。老师打开教师端后，把学生入口链接或二维码发到班级群里，学生直接扫码或点开就能进入游戏、实时计分和看排行榜。</p>
+      <div class="switch">
+        <button id="teacherModeBtn">教师端</button>
+        <button id="studentModeBtn" class="light">学生端</button>
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <h2 class="title">课堂主舞台</h2>
+        <div class="big-question">
+          <div class="muted" id="phaseText">正在连接课堂…</div>
+          <h2 id="questionText">等待教师开始</h2>
+          <div class="muted" id="tipText">老师端启动后，这里会同步显示当前题目。</div>
+        </div>
+
+        <div id="teacherPanel" class="hidden">
+          <div class="row single">
+            <div>
+              <label for="joinUrl">学生扫码入口链接</label>
+              <input id="joinUrl" readonly>
+            </div>
+          </div>
+          <img id="qrImage" class="qr hidden" alt="学生扫码二维码">
+          <div class="btns">
+            <button id="copyJoinUrlBtn" class="light">复制学生链接</button>
+          </div>
+          <div class="btns">
+            <button id="startBtn">开始答题</button>
+            <button id="settleBtn" class="light">本题结算</button>
+            <button id="nextBtn" class="light">下一题</button>
+            <button id="rankBtn" class="line">展示排行榜</button>
+            <button id="finishBtn" class="line">结束课堂</button>
+            <button id="resetBtn" class="line">重置课堂</button>
+          </div>
+          <div id="teacherStatus" class="status">教师端已就绪。</div>
+          <div class="stats">
+            <div class="stat">当前题号<strong id="questionNo">1</strong></div>
+            <div class="stat">参与人数<strong id="playerCount">0</strong></div>
+            <div class="stat">已提交<strong id="submittedCount">0</strong></div>
+          </div>
+        </div>
+
+        <div id="studentPanel">
+          <div class="row">
+            <div>
+              <label for="studentName">你的姓名</label>
+              <input id="studentName" placeholder="例如：2组-王同学">
+            </div>
+            <div>
+              <label for="studentIdHint">当前身份</label>
+              <input id="studentIdHint" readonly placeholder="进入课堂后会显示">
+            </div>
+          </div>
+          <div class="btns">
+            <button id="joinBtn">进入课堂</button>
+          </div>
+          <div id="answerArea" class="hidden">
+            <div class="row single">
+              <div>
+                <label for="answerInput">我的答案</label>
+                <textarea id="answerInput" placeholder="请在这里作答"></textarea>
+              </div>
+            </div>
+            <div class="btns">
+              <button id="submitBtn">提交答案</button>
+            </div>
+          </div>
+          <div id="studentStatus" class="status">请先输入姓名并进入课堂。</div>
+        </div>
+      </section>
+
+      <aside class="card">
+        <h2 class="title">实时排行榜</h2>
+        <ul id="ranking" class="ranking">
+          <li><span class="no">-</span><div>还没有学生进入</div><div class="score">0 分</div></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const storageKey = "lqz_local_player_id";
+    const nameKey = "lqz_local_player_name";
+    let role = params.get("role") === "teacher" ? "teacher" : "student";
+    let playerId = localStorage.getItem(storageKey) || ("player_" + Math.random().toString(36).slice(2, 10));
+    let currentSnapshot = null;
+
+    const teacherPanel = document.getElementById("teacherPanel");
+    const studentPanel = document.getElementById("studentPanel");
+    const questionText = document.getElementById("questionText");
+    const tipText = document.getElementById("tipText");
+    const phaseText = document.getElementById("phaseText");
+    const ranking = document.getElementById("ranking");
+    const studentName = document.getElementById("studentName");
+    const studentIdHint = document.getElementById("studentIdHint");
+    const answerArea = document.getElementById("answerArea");
+    const answerInput = document.getElementById("answerInput");
+    const studentStatus = document.getElementById("studentStatus");
+    const teacherStatus = document.getElementById("teacherStatus");
+    const joinUrlInput = document.getElementById("joinUrl");
+    const qrImage = document.getElementById("qrImage");
+
+    studentName.value = localStorage.getItem(nameKey) || "";
+    localStorage.setItem(storageKey, playerId);
+
+    document.getElementById("teacherModeBtn").addEventListener("click", () => switchRole("teacher"));
+    document.getElementById("studentModeBtn").addEventListener("click", () => switchRole("student"));
+    document.getElementById("joinBtn").addEventListener("click", joinClassroom);
+    document.getElementById("submitBtn").addEventListener("click", submitAnswer);
+    document.getElementById("copyJoinUrlBtn").addEventListener("click", () => copyText(joinUrlInput.value));
+    document.getElementById("startBtn").addEventListener("click", () => teacherAction("start"));
+    document.getElementById("settleBtn").addEventListener("click", () => teacherAction("settle"));
+    document.getElementById("nextBtn").addEventListener("click", () => teacherAction("next"));
+    document.getElementById("rankBtn").addEventListener("click", () => teacherAction("leaderboard"));
+    document.getElementById("finishBtn").addEventListener("click", () => teacherAction("finish"));
+    document.getElementById("resetBtn").addEventListener("click", () => teacherAction("reset"));
+
+    switchRole(role);
+    refreshState();
+    setInterval(refreshState, 1200);
+
+    function switchRole(nextRole) {
+      role = nextRole;
+      teacherPanel.classList.toggle("hidden", role !== "teacher");
+      studentPanel.classList.toggle("hidden", role !== "student");
+      if (role === "teacher") {
+        history.replaceState({}, "", "/?role=teacher");
+      } else {
+        history.replaceState({}, "", "/");
+      }
+    }
+
+    async function refreshState() {
+      try {
+        const data = await api("/api/state");
+        currentSnapshot = data.snapshot;
+        renderSnapshot();
+      } catch (error) {
+        phaseText.textContent = "课堂连接失败";
+        tipText.textContent = "请确认课堂服务已经启动，或者 Render 服务已成功上线。";
+      }
+    }
+
+    function renderSnapshot() {
+      if (!currentSnapshot) return;
+      const question = currentSnapshot.currentQuestion;
+      phaseText.textContent = phaseLabel(currentSnapshot.phase);
+      questionText.textContent = question ? question.title : "等待教师开始";
+      tipText.textContent = currentSnapshot.phase === "question" ? "教师已开放答题，请尽快作答。" : "课堂状态会自动同步。";
+      document.getElementById("questionNo").textContent = String((currentSnapshot.questionIndex || 0) + 1);
+      document.getElementById("playerCount").textContent = String(currentSnapshot.playerCount || 0);
+      document.getElementById("submittedCount").textContent = String(currentSnapshot.submittedCount || 0);
+
+      const joinUrl = currentSnapshot.joinUrls && currentSnapshot.joinUrls[0] ? currentSnapshot.joinUrls[0] : location.origin + "/";
+      joinUrlInput.value = joinUrl;
+      qrImage.src = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=" + encodeURIComponent(joinUrl);
+      qrImage.classList.remove("hidden");
+
+      renderRanking(currentSnapshot.players || []);
+      renderStudentBox();
+    }
+
+    function renderRanking(players) {
+      if (!players.length) {
+        ranking.innerHTML = '<li><span class="no">-</span><div>还没有学生进入</div><div class="score">0 分</div></li>';
+        return;
+      }
+      ranking.innerHTML = players.map((player, index) => {
+        return '<li>' +
+          '<span class="no">' + (index + 1) + '</span>' +
+          '<div><strong>' + escapeHtml(player.name) + '</strong><div class="muted">答对 ' + (player.correctCount || 0) + ' 题</div></div>' +
+          '<div class="score">' + (player.score || 0) + ' 分</div>' +
+          '</li>';
+      }).join("");
+    }
+
+    function renderStudentBox() {
+      const me = (currentSnapshot.players || []).find((item) => item.playerId === playerId);
+      studentIdHint.value = me ? (me.name + " / 当前总分 " + (me.score || 0)) : "还未进入课堂";
+      answerArea.classList.toggle("hidden", !me);
+      document.getElementById("submitBtn").disabled = currentSnapshot.phase !== "question";
+      answerInput.disabled = currentSnapshot.phase !== "question";
+
+      if (!me) {
+        studentStatus.className = "status";
+        studentStatus.textContent = "请先输入姓名并进入课堂。";
+        return;
+      }
+
+      if (currentSnapshot.phase === "lobby") {
+        studentStatus.className = "status";
+        studentStatus.textContent = "已进入课堂，等待老师开始。";
+      } else if (currentSnapshot.phase === "question") {
+        studentStatus.className = "status";
+        studentStatus.textContent = "正在答题中。";
+      } else if (currentSnapshot.phase === "review") {
+        studentStatus.className = "status good";
+        studentStatus.textContent = "本题已结算。";
+      } else if (currentSnapshot.phase === "leaderboard") {
+        studentStatus.className = "status good";
+        studentStatus.textContent = "当前正在展示排行榜。";
+      } else if (currentSnapshot.phase === "finished") {
+        studentStatus.className = "status good";
+        studentStatus.textContent = "本场课堂已结束。";
+      }
+    }
+
+    async function joinClassroom() {
+      const name = studentName.value.trim();
+      if (!name) {
+        studentStatus.className = "status bad";
+        studentStatus.textContent = "请先填写姓名。";
+        return;
+      }
+      try {
+        await api("/api/join", {
+          method: "POST",
+          body: JSON.stringify({ name, playerId })
+        });
+        localStorage.setItem(nameKey, name);
+        studentStatus.className = "status good";
+        studentStatus.textContent = "进入课堂成功。";
+        refreshState();
+      } catch (error) {
+        studentStatus.className = "status bad";
+        studentStatus.textContent = error.message || "进入课堂失败。";
+      }
+    }
+
+    async function submitAnswer() {
+      const answer = answerInput.value.trim();
+      if (!answer) {
+        studentStatus.className = "status bad";
+        studentStatus.textContent = "请先填写答案。";
+        return;
+      }
+      try {
+        await api("/api/answer", {
+          method: "POST",
+          body: JSON.stringify({ playerId, answer })
+        });
+        studentStatus.className = "status good";
+        studentStatus.textContent = "答案已提交。";
+        refreshState();
+      } catch (error) {
+        studentStatus.className = "status bad";
+        studentStatus.textContent = error.message || "提交失败。";
+      }
+    }
+
+    async function teacherAction(action) {
+      try {
+        await api("/api/teacher", {
+          method: "POST",
+          body: JSON.stringify({ action })
+        });
+        teacherStatus.className = "status good";
+        teacherStatus.textContent = teacherActionLabel(action);
+        refreshState();
+      } catch (error) {
+        teacherStatus.className = "status bad";
+        teacherStatus.textContent = error.message || "操作失败。";
+      }
+    }
+
+    async function api(url, options = {}) {
+      const response = await fetch(url, {
+        headers: { "Content-Type": "application/json" },
+        cache: "no-store",
+        ...options
+      });
+      const data = await response.json();
+      if (!response.ok || !data.ok) {
+        throw new Error(data.message || "请求失败");
+      }
+      return data;
+    }
+
+    async function copyText(text) {
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        teacherStatus.className = "status good";
+        teacherStatus.textContent = "学生链接已复制。";
+      } catch {
+        teacherStatus.className = "status bad";
+        teacherStatus.textContent = "复制失败，请手动复制。";
+      }
+    }
+
+    function phaseLabel(phase) {
+      const map = {
+        lobby: "等待开始",
+        question: "正在答题",
+        review: "本题已结算",
+        leaderboard: "排行榜展示中",
+        finished: "课堂已结束"
+      };
+      return map[phase] || "课堂进行中";
+    }
+
+    function teacherActionLabel(action) {
+      const map = {
+        start: "已开始答题。",
+        settle: "本题已结算。",
+        next: "已进入下一题。",
+        leaderboard: "已切换到排行榜。",
+        finish: "课堂已结束。",
+        reset: "课堂已重置。"
+      };
+      return map[action] || "操作完成。";
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+  </script>
+</body>
+</html>
