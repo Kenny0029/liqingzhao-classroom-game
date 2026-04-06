@@ -6,20 +6,19 @@
   <title>穿越之我是李清照</title>
   <style>
     :root {
-      --bg-1: #efe3ca;
-      --bg-2: #d9c3a0;
-      --ink: #2d221d;
-      --muted: #746154;
-      --paper: rgba(252, 246, 234, 0.88);
-      --paper-strong: rgba(255, 250, 241, 0.94);
-      --line: rgba(86, 58, 43, 0.16);
-      --brand: #8f4526;
-      --brand-deep: #5c2212;
-      --gold: #b98a3c;
-      --green: #2a6947;
-      --red: #974841;
-      --shadow: 0 24px 60px rgba(69, 40, 24, 0.16);
-      --radius: 24px;
+      --bg-top: #efe0c1;
+      --bg-bottom: #9f7655;
+      --paper: rgba(250, 241, 224, 0.9);
+      --paper-strong: rgba(255, 249, 239, 0.96);
+      --ink: #2d211a;
+      --muted: #6f5c50;
+      --brand: #8f4a2c;
+      --brand-deep: #5f2512;
+      --gold: #b98a42;
+      --line: rgba(89, 56, 36, 0.18);
+      --shadow: 0 24px 64px rgba(51, 27, 14, 0.18);
+      --green: #2f6949;
+      --red: #984f46;
     }
 
     * { box-sizing: border-box; }
@@ -27,14 +26,14 @@
     body {
       margin: 0;
       min-height: 100vh;
+      overflow-x: hidden;
       color: var(--ink);
       font-family: "STSong", "Songti SC", "Noto Serif SC", serif;
       background:
-        radial-gradient(circle at 15% 20%, rgba(255, 247, 222, 0.6), transparent 24%),
-        radial-gradient(circle at 85% 10%, rgba(192, 145, 81, 0.22), transparent 20%),
-        linear-gradient(180deg, rgba(239,227,202,0.96), rgba(217,195,160,0.92));
+        radial-gradient(circle at 18% 14%, rgba(255,246,223,0.56), transparent 20%),
+        radial-gradient(circle at 82% 8%, rgba(216,174,106,0.3), transparent 18%),
+        linear-gradient(180deg, var(--bg-top) 0%, #d7bd9b 34%, var(--bg-bottom) 100%);
       position: relative;
-      overflow-x: hidden;
     }
 
     body::before {
@@ -43,256 +42,273 @@
       inset: 0;
       pointer-events: none;
       background:
-        linear-gradient(180deg, rgba(58, 37, 21, 0.12), transparent 26%),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1440' height='900' viewBox='0 0 1440 900'%3E%3Cg fill='none' stroke='rgba(107,78,52,0.1)' stroke-width='2'%3E%3Cpath d='M0 650c128-45 241-82 380-54s231 56 334 32 129-89 245-79 253 85 481 38'/%3E%3Cpath d='M0 705c139-59 255-82 396-48s222 84 340 79 163-100 284-99 266 91 420 70'/%3E%3Cpath d='M0 770c153-41 274-36 397 3s193 80 320 80 193-53 304-58 259 38 419 16'/%3E%3C/g%3E%3C/svg%3E") center bottom / cover no-repeat;
-      opacity: 0.9;
+        linear-gradient(180deg, rgba(53, 30, 18, 0.16), transparent 22%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='1200' viewBox='0 0 1600 1200'%3E%3Cg fill='none' stroke='rgba(93,63,44,0.12)' stroke-width='2'%3E%3Cpath d='M0 752c118-56 239-74 360-54 121 20 204 80 322 84 117 3 187-59 290-90 102-31 201-17 327 48'/%3E%3Cpath d='M0 830c162-71 293-90 430-46 138 43 218 90 343 92 124 2 200-62 301-91 101-29 202-14 326 46'/%3E%3Cpath d='M0 922c166-44 297-46 392 6 95 52 202 109 342 106 140-4 219-67 331-92 112-24 234-14 535 36'/%3E%3C/g%3E%3C/svg%3E") center bottom / cover no-repeat;
+      opacity: 0.95;
     }
 
-    .petals,
-    .petals::before,
-    .petals::after {
+    .mist,
+    .mist::before,
+    .mist::after {
+      content: "";
       position: fixed;
       inset: 0;
       pointer-events: none;
-      content: "";
-      background-image:
-        radial-gradient(circle, rgba(185, 138, 60, 0.26) 0 2px, transparent 2.3px),
-        radial-gradient(circle, rgba(143, 69, 38, 0.16) 0 1.6px, transparent 2px);
-      background-size: 180px 180px, 240px 240px;
-      animation: drift 26s linear infinite;
-      opacity: 0.22;
+      background:
+        radial-gradient(circle at 20% 30%, rgba(255,255,255,0.16), transparent 15%),
+        radial-gradient(circle at 72% 24%, rgba(255,255,255,0.12), transparent 16%),
+        radial-gradient(circle at 56% 54%, rgba(255,255,255,0.08), transparent 24%);
+      animation: haze 24s ease-in-out infinite;
     }
 
-    .petals::before {
-      animation-duration: 34s;
-      transform: scale(1.08);
-      opacity: 0.12;
+    .mist::before { animation-duration: 34s; opacity: 0.72; }
+    .mist::after { animation-duration: 42s; opacity: 0.55; }
+
+    @keyframes haze {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(12px) scale(1.03); }
     }
 
-    .petals::after {
-      animation-duration: 42s;
-      transform: scale(0.94);
-      opacity: 0.1;
-    }
-
-    @keyframes drift {
-      from { transform: translateY(-10px); }
-      50% { transform: translateY(18px); }
-      to { transform: translateY(-10px); }
-    }
-
-    .wrap {
-      width: min(1180px, calc(100vw - 24px));
-      margin: 0 auto;
-      padding: 22px 0 40px;
+    .app {
       position: relative;
       z-index: 1;
-    }
-
-    .hero,
-    .panel,
-    .board {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(8px);
+      width: min(1280px, calc(100vw - 24px));
+      margin: 0 auto;
+      padding: 20px 0 28px;
     }
 
     .hero {
-      padding: 26px;
-      margin-bottom: 18px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      right: -40px;
-      top: -20px;
-      width: 280px;
-      height: 280px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(185,138,60,0.2), transparent 60%);
-      pointer-events: none;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 16px;
+      padding: 20px 22px;
+      background: rgba(250, 241, 224, 0.64);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 26px;
+      backdrop-filter: blur(8px);
+      box-shadow: var(--shadow);
     }
 
     .eyebrow {
       display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 14px;
+      padding: 8px 12px;
       border-radius: 999px;
-      background: rgba(143, 69, 38, 0.08);
+      background: rgba(143,74,44,0.1);
       color: var(--brand-deep);
-      font-size: 13px;
-      margin-bottom: 12px;
+      font-size: 12px;
+      margin-bottom: 10px;
     }
 
-    h1 {
-      margin: 0 0 12px;
-      font-size: clamp(34px, 6vw, 58px);
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(34px, 5vw, 60px);
       line-height: 1.05;
-      font-weight: 700;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
     }
 
-    .lead {
+    .hero p {
       margin: 0;
-      font-size: 16px;
-      line-height: 1.9;
       color: var(--muted);
+      line-height: 1.8;
+      font-size: 15px;
       max-width: 760px;
     }
 
-    .top-tools {
+    .hero-tools {
       display: flex;
-      flex-wrap: wrap;
       gap: 10px;
-      margin-top: 18px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
     }
 
-    .grid {
+    .scene {
       display: grid;
-      grid-template-columns: 1.28fr 0.72fr;
-      gap: 18px;
-      align-items: start;
+      grid-template-columns: 1fr;
+      gap: 16px;
     }
 
-    .panel, .board {
-      padding: 18px;
+    .stage {
+      position: relative;
+      min-height: 720px;
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      background:
+        linear-gradient(180deg, rgba(255,248,235,0.12), rgba(62,35,21,0.26)),
+        radial-gradient(circle at 50% 20%, rgba(252,233,198,0.62), transparent 26%),
+        linear-gradient(180deg, rgba(243,224,191,0.36) 0%, rgba(113,73,47,0.08) 32%, rgba(47,28,18,0.42) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='1000' viewBox='0 0 1600 1000'%3E%3Cg fill='none' stroke='rgba(255,255,255,0.18)' stroke-width='2'%3E%3Cpath d='M136 320c98-68 232-95 344-47 111 48 162 171 311 187 148 15 223-83 333-138 110-55 244-64 340-20'/%3E%3Cpath d='M90 472c114-61 240-61 380-10 140 52 224 134 363 136 139 2 220-74 324-126 104-51 217-60 343-18'/%3E%3Cpath d='M54 638c156-61 289-59 411 7 123 67 204 143 378 143 173-1 263-87 389-134 127-47 241-44 368 11'/%3E%3C/g%3E%3C/svg%3E") center/cover no-repeat;
+      border: 1px solid rgba(255,255,255,0.12);
     }
 
-    .section-title {
-      margin: 0 0 14px;
-      font-size: 18px;
-      font-weight: 700;
+    .stage::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(255,233,189,0.3), transparent 18%),
+        linear-gradient(180deg, rgba(255,255,255,0.1), transparent 35%);
+      pointer-events: none;
+    }
+
+    .top-corner {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      z-index: 2;
+    }
+
+    .pill {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,248,236,0.76);
+      border: 1px solid rgba(96,61,40,0.12);
+      color: var(--brand-deep);
+      font-size: 12px;
+      backdrop-filter: blur(6px);
+    }
+
+    .mute-wrap {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      z-index: 2;
+      display: flex;
+      gap: 8px;
+    }
+
+    .overlay-card {
+      position: absolute;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%);
+      width: min(920px, calc(100% - 24px));
+      background: linear-gradient(180deg, rgba(252,245,232,0.94), rgba(245,234,213,0.93));
+      border: 1px solid rgba(91,57,38,0.16);
+      border-radius: 28px;
+      box-shadow: 0 28px 72px rgba(43, 23, 14, 0.24);
+      padding: 22px;
+      backdrop-filter: blur(12px);
+      z-index: 2;
     }
 
     .chapter {
-      padding: 18px;
-      border-radius: 22px;
-      background:
-        linear-gradient(180deg, rgba(255,251,243,0.96), rgba(247,236,214,0.92)),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='400' viewBox='0 0 800 400'%3E%3Cg fill='none' stroke='rgba(144,101,69,0.08)' stroke-width='2'%3E%3Cpath d='M40 102c60-40 122-52 181-36 57 16 93 52 170 60 77 8 138-26 184-47 47-22 92-32 185-7'/%3E%3Cpath d='M40 168c68-34 139-34 206-2 68 33 109 65 184 68 74 4 135-24 187-44 52-19 95-19 143-3'/%3E%3Cpath d='M40 248c57-27 109-27 173 1 65 29 127 65 210 59 81-6 134-46 195-63 61-16 116-6 142 7'/%3E%3C/g%3E%3C/svg%3E") center/cover no-repeat;
-      border: 1px solid rgba(86, 58, 43, 0.12);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .phase-badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       padding: 8px 12px;
       border-radius: 999px;
-      background: rgba(185, 138, 60, 0.12);
-      color: #7e561d;
+      background: rgba(185,138,66,0.12);
+      color: #865a18;
       font-size: 13px;
       margin-bottom: 12px;
     }
 
-    .question-title {
-      margin: 0 0 10px;
-      font-size: clamp(24px, 4vw, 36px);
-      line-height: 1.55;
+    .title {
+      margin: 0 0 8px;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.45;
     }
 
-    .quest-text {
+    .desc {
       margin: 0;
       color: var(--muted);
-      line-height: 1.85;
       font-size: 15px;
-    }
-
-    .role-card {
-      display: grid;
-      grid-template-columns: 96px 1fr;
-      gap: 14px;
-      margin-top: 16px;
-      padding: 16px;
-      border-radius: 20px;
-      background: rgba(255, 251, 244, 0.78);
-      border: 1px solid var(--line);
-    }
-
-    .portrait {
-      width: 96px;
-      height: 128px;
-      border-radius: 18px;
-      background:
-        radial-gradient(circle at 50% 28%, rgba(255,237,210,0.9) 0 22px, transparent 23px),
-        radial-gradient(circle at 50% 26%, rgba(90,54,34,0.9) 0 29px, transparent 30px),
-        radial-gradient(circle at 50% 58%, rgba(183,133,91,0.92) 0 34px, transparent 35px),
-        linear-gradient(180deg, #6c3b26 0%, #8f4d31 50%, #caa47c 100%);
-      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.2);
-    }
-
-    .role-card h3 {
-      margin: 0 0 6px;
-      font-size: 20px;
-    }
-
-    .role-card p {
-      margin: 0;
-      font-size: 14px;
       line-height: 1.85;
-      color: var(--muted);
     }
 
-    .mini-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
+    .meta-row {
+      margin-top: 14px;
+      display: flex;
       gap: 12px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .question-box {
       margin-top: 16px;
-    }
-
-    .mini-stat {
-      padding: 14px;
-      border-radius: 18px;
+      padding: 18px;
+      border-radius: 22px;
+      background: rgba(255,251,244,0.72);
       border: 1px solid var(--line);
-      background: rgba(255,255,255,0.7);
     }
 
-    .mini-stat strong {
-      display: block;
-      margin-top: 8px;
-      font-size: 28px;
-      color: var(--brand-deep);
+    .question-head {
+      margin: 0 0 10px;
+      font-size: 22px;
+      line-height: 1.7;
     }
 
-    .row {
+    .question-prompt {
+      margin: 0 0 14px;
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    .choice-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
-      margin-bottom: 12px;
     }
 
-    .single { grid-template-columns: 1fr; }
-
-    label {
-      display: block;
-      margin-bottom: 8px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    input, textarea {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 14px;
-      border: 1px solid rgba(86, 58, 43, 0.16);
-      background: var(--paper-strong);
+    .choice {
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid rgba(96,61,40,0.16);
+      background: rgba(255,249,239,0.88);
       color: var(--ink);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+      font-size: 16px;
+      line-height: 1.7;
+      text-align: left;
+    }
+
+    .choice:hover {
+      transform: translateY(-2px);
+      border-color: rgba(143,74,44,0.35);
+    }
+
+    .choice.active {
+      border-color: rgba(143,74,44,0.45);
+      background: linear-gradient(180deg, rgba(255,238,213,0.95), rgba(247,224,190,0.92));
+      box-shadow: 0 14px 32px rgba(143,74,44,0.12);
+    }
+
+    .input-wrap {
+      margin-top: 12px;
+    }
+
+    textarea, input {
+      width: 100%;
+      border: 1px solid rgba(96,61,40,0.16);
+      border-radius: 16px;
+      background: rgba(255,250,242,0.94);
+      color: var(--ink);
+      padding: 12px 14px;
       font-size: 15px;
       outline: none;
+      font-family: inherit;
     }
 
     textarea {
-      min-height: 128px;
+      min-height: 132px;
       resize: vertical;
-      line-height: 1.8;
+      line-height: 1.85;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
     }
 
     button {
@@ -302,73 +318,119 @@
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
-      color: #fff8f1;
+      color: #fff8ef;
       background: linear-gradient(135deg, var(--brand), var(--brand-deep));
       transition: transform 0.15s ease, opacity 0.15s ease;
+      font-family: inherit;
     }
 
     button:hover { transform: translateY(-1px); }
-    button:disabled { opacity: 0.5; transform: none; cursor: not-allowed; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 
-    .light {
-      background: rgba(143, 69, 38, 0.1);
+    .ghost {
+      background: rgba(143,74,44,0.1);
       color: var(--brand-deep);
     }
 
     .line {
       background: transparent;
       color: var(--brand-deep);
-      border: 1px solid rgba(143, 69, 38, 0.24);
-    }
-
-    .music-on {
-      background: linear-gradient(135deg, #496840, #28492f);
-      color: #f5f6ef;
-    }
-
-    .btns {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 10px;
+      border: 1px solid rgba(143,74,44,0.22);
     }
 
     .status {
       margin-top: 14px;
       padding: 12px 14px;
       border-radius: 14px;
-      background: rgba(185, 138, 60, 0.14);
-      color: #845919;
+      background: rgba(185,138,66,0.12);
+      color: #85591a;
       line-height: 1.8;
       font-size: 14px;
     }
 
     .good {
-      background: rgba(42, 105, 71, 0.12);
+      background: rgba(47, 105, 73, 0.12);
       color: var(--green);
     }
 
     .bad {
-      background: rgba(151, 72, 65, 0.12);
+      background: rgba(152, 79, 70, 0.12);
       color: var(--red);
     }
 
-    .entry-box {
-      border-radius: 20px;
-      padding: 16px;
-      background: rgba(255, 249, 239, 0.7);
-      border: 1px solid var(--line);
+    .simple-panel {
+      position: absolute;
+      right: 18px;
+      bottom: 18px;
+      width: min(280px, calc(100% - 36px));
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(255,250,241,0.78);
+      border: 1px solid rgba(89,56,36,0.14);
+      backdrop-filter: blur(8px);
+      z-index: 2;
     }
 
-    .ranking {
+    .simple-panel h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+    }
+
+    .simple-panel p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .teacher-tools {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .rank-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 14, 10, 0.42);
+      display: grid;
+      place-items: center;
+      z-index: 30;
+      padding: 16px;
+    }
+
+    .rank-card {
+      width: min(720px, 100%);
+      max-height: 80vh;
+      overflow: auto;
+      background: linear-gradient(180deg, rgba(252,246,234,0.98), rgba(244,230,205,0.97));
+      border-radius: 28px;
+      border: 1px solid rgba(89,56,36,0.16);
+      box-shadow: 0 30px 80px rgba(23, 12, 9, 0.34);
+      padding: 22px;
+    }
+
+    .rank-card h2 {
+      margin: 0 0 8px;
+      font-size: 28px;
+    }
+
+    .rank-card p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .rank-list {
       list-style: none;
       margin: 0;
       padding: 0;
     }
 
-    .ranking li {
+    .rank-list li {
       display: grid;
-      grid-template-columns: 52px 1fr auto;
+      grid-template-columns: 56px 1fr auto;
       gap: 12px;
       align-items: center;
       padding: 14px 0;
@@ -376,225 +438,209 @@
     }
 
     .rank-no {
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       display: grid;
       place-items: center;
-      background: linear-gradient(135deg, rgba(185,138,60,0.28), rgba(143,69,38,0.14));
-      color: #7c531a;
+      background: linear-gradient(135deg, rgba(185,138,66,0.28), rgba(143,74,44,0.14));
+      color: #7d551b;
       font-weight: 700;
     }
 
-    .score {
+    .rank-score {
       font-weight: 700;
       color: var(--brand-deep);
       font-size: 18px;
     }
 
-    .board-note {
-      margin: 0 0 12px;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.75;
-    }
-
-    .teacher-qr {
-      width: 220px;
-      max-width: 100%;
-      display: block;
-      margin-top: 14px;
-      border-radius: 18px;
-      border: 1px solid var(--line);
-      background: #fffdf7;
-      padding: 10px;
-    }
-
-    .mode-tags {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-
-    .mode-tag {
-      padding: 7px 10px;
-      border-radius: 999px;
-      background: rgba(143,69,38,0.08);
-      color: var(--brand-deep);
-      font-size: 12px;
-    }
-
     .hidden { display: none !important; }
 
-    @media (max-width: 920px) {
-      .grid, .row, .mini-stats {
+    @media (max-width: 900px) {
+      .hero {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .overlay-card {
+        width: calc(100% - 16px);
+        bottom: 12px;
+        padding: 16px;
+      }
+      .choice-grid {
         grid-template-columns: 1fr;
       }
-      .role-card {
-        grid-template-columns: 1fr;
-      }
-      .portrait {
+      .simple-panel {
+        position: static;
         width: 100%;
-        height: 120px;
+        margin-top: 12px;
+      }
+      .stage {
+        min-height: 860px;
       }
     }
   </style>
 </head>
 <body>
-  <div class="petals"></div>
-  <div class="wrap">
+  <div class="mist"></div>
+  <div class="app">
     <section class="hero">
-      <div class="eyebrow">宋词时空剧场 · 班级联机版</div>
-      <h1>穿越之我是李清照</h1>
-      <p class="lead">你不是在答题，而是在重返北宋词境。学生进入后将化身“李清照同游者”，随教师推进剧情章节、完成诗词关卡、累积词魂值，并实时登上金榜。</p>
-      <div class="top-tools">
+      <div>
+        <div class="eyebrow">课堂沉浸式剧情网页</div>
+        <h1>穿越之我是李清照</h1>
+        <p>全班进入同一场李清照人生旅程。页面不再是简单答题表，而是以词人与生平为主线的整屏剧情体验，学生在场景里做选择、答题、进入下一章，分数只作为最后结算时的小弹窗出现。</p>
+      </div>
+      <div class="hero-tools">
         <button id="teacherModeBtn">教师端</button>
-        <button id="studentModeBtn" class="light">学生端</button>
-        <button id="musicBtn" class="line">开启古风乐声</button>
+        <button id="studentModeBtn" class="ghost">学生端</button>
       </div>
     </section>
 
-    <div class="grid">
-      <section class="panel">
-        <div class="mode-tags">
-          <span class="mode-tag" id="phaseText">正在连接课堂</span>
-          <span class="mode-tag" id="identityText">尚未入卷</span>
-          <span class="mode-tag" id="scoreText">词魂值 0</span>
+    <section class="scene">
+      <div class="stage">
+        <div class="top-corner">
+          <span class="pill" id="phasePill">待开启</span>
+          <span class="pill" id="chapterPill">第一章</span>
+        </div>
+        <div class="mute-wrap">
+          <button id="musicToggleBtn" class="line">关闭音乐</button>
         </div>
 
-        <div class="chapter">
-          <h2 class="question-title" id="questionText">你在一叶轻舟上醒来，正要步入李清照的词中人生。</h2>
-          <p class="quest-text" id="tipText">等待教师放出第一章剧情。每一题都将作为一次“词境试炼”展开。</p>
+        <div class="overlay-card">
+          <div class="chapter" id="chapterLabel">第一章 · 溪亭日暮</div>
+          <h2 class="title" id="storyTitle">你正泛舟溪亭，暮色四合，一位少女词人回首望你。</h2>
+          <p class="desc" id="storyDesc">李清照的人生将在这里展开。每一章都是她生命中的一个场景，你需要根据诗词、情感与时代背景作出选择或回答。</p>
 
-          <div class="role-card">
-            <div class="portrait"></div>
-            <div>
-              <h3 id="chapterTitle">角色设定：词中旅人</h3>
-              <p id="chapterText">你将陪伴李清照，从溪亭日暮、藕花深处，到乱世离愁、声声慢处。每答对一题，都会积累词魂值，帮助你在本场穿越中占据更高名次。</p>
-            </div>
+          <div class="meta-row">
+            <span id="progressText">当前进度：待教师开启</span>
+            <span id="playerCountText">当前在线：0 人</span>
           </div>
 
-          <div class="mini-stats">
-            <div class="mini-stat">当前章节<strong id="questionNo">1</strong></div>
-            <div class="mini-stat">已入场人数<strong id="playerCount">0</strong></div>
-            <div class="mini-stat">本题已交卷<strong id="submittedCount">0</strong></div>
-          </div>
-        </div>
+          <div class="question-box">
+            <h3 class="question-head" id="questionTitle">等待教师开始本场游戏</h3>
+            <p class="question-prompt" id="questionPrompt">教师开始后，题目与选项会出现在这里。</p>
 
-        <div id="teacherPanel" class="hidden">
-          <h3 class="section-title">教师控场</h3>
-          <div class="entry-box">
-            <label for="joinUrl">学生入口链接</label>
-            <input id="joinUrl" readonly>
-            <img id="qrImage" class="teacher-qr hidden" alt="学生扫码二维码">
-            <div class="btns">
-              <button id="copyJoinUrlBtn" class="light">复制入口链接</button>
-            </div>
-          </div>
-          <div class="btns">
-            <button id="startBtn">开启本章试炼</button>
-            <button id="settleBtn" class="light">结算本章</button>
-            <button id="nextBtn" class="light">进入下一章</button>
-            <button id="rankBtn" class="line">展示金榜</button>
-            <button id="finishBtn" class="line">结束穿越</button>
-            <button id="resetBtn" class="line">重置全场</button>
-          </div>
-          <div id="teacherStatus" class="status">教师端已就绪，可以投屏二维码让学生进场。</div>
-        </div>
-
-        <div id="studentPanel">
-          <h3 class="section-title">学生入卷</h3>
-          <div class="entry-box">
-            <div class="row">
-              <div>
-                <label for="studentName">你的角色名</label>
-                <input id="studentName" placeholder="例如：三组-赵同学">
+            <div id="studentPanel">
+              <div id="entryBox">
+                <input id="studentName" placeholder="请输入姓名后进入游戏">
+                <div class="action-row">
+                  <button id="joinBtn">进入剧情</button>
+                </div>
               </div>
-              <div>
-                <label for="studentIdHint">当前身份</label>
-                <input id="studentIdHint" readonly placeholder="进入课堂后显示">
-              </div>
-            </div>
-            <div class="btns">
-              <button id="joinBtn">进入词境</button>
-            </div>
-          </div>
 
-          <div id="answerArea" class="hidden" style="margin-top:14px;">
-            <div class="entry-box">
-              <label for="answerInput">你的本章作答</label>
-              <textarea id="answerInput" placeholder="请写下你的回答，完成这一章试炼"></textarea>
-              <div class="btns">
-                <button id="submitBtn">提交卷轴</button>
+              <div id="choiceArea" class="hidden">
+                <div id="choiceGrid" class="choice-grid"></div>
+                <div class="input-wrap hidden" id="textAnswerWrap">
+                  <textarea id="answerInput" placeholder="请在这里写下你的回答"></textarea>
+                </div>
+                <div class="action-row">
+                  <button id="submitBtn">提交本章答案</button>
+                </div>
               </div>
+
+              <div id="studentStatus" class="status">请输入姓名，准备进入李清照的人生篇章。</div>
+            </div>
+
+            <div id="teacherPanel" class="hidden">
+              <input id="joinUrl" readonly>
+              <div class="teacher-tools">
+                <button id="copyJoinUrlBtn" class="ghost">复制学生链接</button>
+                <button id="showRankBtn" class="ghost">查看排名</button>
+              </div>
+              <div class="teacher-tools">
+                <button id="startBtn">开始本章</button>
+                <button id="settleBtn" class="ghost">本章结算</button>
+                <button id="nextBtn" class="ghost">下一章</button>
+                <button id="finishBtn" class="line">结束全场</button>
+                <button id="resetBtn" class="line">重置</button>
+              </div>
+              <div id="teacherStatus" class="status">教师端已就绪。复制学生链接发到班级群，学生打开即可进入。</div>
             </div>
           </div>
-          <div id="studentStatus" class="status">请先输入姓名，进入这一场穿越。</div>
         </div>
-      </section>
 
-      <aside class="board">
-        <h3 class="section-title">词魁金榜</h3>
-        <p class="board-note">词魂值会在每章结算后刷新。教师可随时切换到金榜展示，营造全班竞技感。</p>
-        <ul id="ranking" class="ranking">
-          <li><span class="rank-no">-</span><div>还没有学生进入</div><div class="score">0</div></li>
-        </ul>
-      </aside>
+        <div class="simple-panel">
+          <h3>课堂提示</h3>
+          <p id="sideHint">排名不会一直展示，只会在教师点击查看或课堂结束后出现。现在的重点是让学生沉浸在李清照生平剧情里完成选择与作答。</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="rankModal" class="rank-modal hidden">
+    <div class="rank-card">
+      <h2>本场成绩排名</h2>
+      <p>这一轮作答结束后，排名只作为简洁弹窗出现，不再长期占据主界面。</p>
+      <ul id="rankList" class="rank-list"></ul>
+      <div class="action-row">
+        <button id="closeRankBtn">关闭</button>
+      </div>
     </div>
   </div>
 
   <script>
-    const STORYLINES = [
+    const CHAPTERS = [
       {
-        title: "第一章：溪亭日暮",
-        text: "少女李清照在溪亭醉归，误入藕花深处。你要先找到这场梦境的入口。"
+        label: "第一章 · 溪亭日暮",
+        title: "少女时代的李清照，沉醉于溪亭暮色与诗酒风流。",
+        desc: "她还未经历国破家亡，也还没有后来的愁苦。你眼前的这一章，是她词风明丽、生活自由的初期。"
       },
       {
-        title: "第二章：帘卷西风",
-        text: "风过帘幕，黄花憔悴。此时的词境已不再只是嬉游，而是含着淡淡相思。"
+        label: "第二章 · 帘卷西风",
+        title: "相思悄悄生成，词境里的秋风也有了清瘦之感。",
+        desc: "这时的李清照不再只是明快少女，她开始把细腻的情感折进花影、帘幕与黄昏之中。"
       },
       {
-        title: "第三章：双溪愁舟",
-        text: "小舟将行，愁思却更重。你的回答将决定能否渡过这片载不动愁绪的水面。"
+        label: "第三章 · 双溪愁舟",
+        title: "山河动荡之后，小舟可以载人，却载不动深重的离乱之愁。",
+        desc: "这一章需要学生真正读懂李清照后期词中的时代创伤，而不是只记住一句名句。"
       },
       {
-        title: "第四章：乍暖还寒",
-        text: "词境忽冷忽暖，繁华散尽后，只剩深秋似的孤清。请辨认出这一章的关键句。"
+        label: "第四章 · 乍暖还寒",
+        title: "繁华远去，只剩下乍暖还寒的暮秋之感与无人可诉的寂寞。",
+        desc: "词句越写越冷，情绪却越写越深。学生会在这一章里走进《声声慢》的情绪世界。"
       },
       {
-        title: "第五章：与易安对话",
-        text: "最后一章没有标准答案。请以今日之我，与李清照真正说一句话。"
+        label: "第五章 · 与易安对话",
+        title: "穿越到这里，你终于能用今天的语言，与真正的李清照说一句话。",
+        desc: "最后一章故意留成开放题，让学生不只是答题，而是真正完成一次跨时空对话。"
       }
     ];
 
     const params = new URLSearchParams(location.search);
-    const storageKey = "lqz_render_player_id";
-    const nameKey = "lqz_render_player_name";
+    const storageKey = "lqz_game_player_id";
+    const nameKey = "lqz_game_player_name";
     let role = params.get("role") === "teacher" ? "teacher" : "student";
     let playerId = localStorage.getItem(storageKey) || ("player_" + Math.random().toString(36).slice(2, 10));
     let currentSnapshot = null;
+    let selectedChoice = "";
     let audioCtx = null;
     let musicNodes = [];
-    let musicEnabled = false;
+    let musicStarted = false;
+    let musicMuted = false;
 
     const teacherPanel = document.getElementById("teacherPanel");
     const studentPanel = document.getElementById("studentPanel");
-    const questionText = document.getElementById("questionText");
-    const tipText = document.getElementById("tipText");
-    const phaseText = document.getElementById("phaseText");
-    const identityText = document.getElementById("identityText");
-    const scoreText = document.getElementById("scoreText");
-    const ranking = document.getElementById("ranking");
     const studentName = document.getElementById("studentName");
-    const studentIdHint = document.getElementById("studentIdHint");
-    const answerArea = document.getElementById("answerArea");
+    const choiceArea = document.getElementById("choiceArea");
+    const choiceGrid = document.getElementById("choiceGrid");
+    const textAnswerWrap = document.getElementById("textAnswerWrap");
     const answerInput = document.getElementById("answerInput");
     const studentStatus = document.getElementById("studentStatus");
     const teacherStatus = document.getElementById("teacherStatus");
-    const joinUrlInput = document.getElementById("joinUrl");
-    const qrImage = document.getElementById("qrImage");
-    const musicBtn = document.getElementById("musicBtn");
+    const joinUrl = document.getElementById("joinUrl");
+    const phasePill = document.getElementById("phasePill");
+    const chapterPill = document.getElementById("chapterPill");
+    const chapterLabel = document.getElementById("chapterLabel");
+    const storyTitle = document.getElementById("storyTitle");
+    const storyDesc = document.getElementById("storyDesc");
+    const questionTitle = document.getElementById("questionTitle");
+    const questionPrompt = document.getElementById("questionPrompt");
+    const progressText = document.getElementById("progressText");
+    const playerCountText = document.getElementById("playerCountText");
+    const sideHint = document.getElementById("sideHint");
+    const musicToggleBtn = document.getElementById("musicToggleBtn");
+    const rankModal = document.getElementById("rankModal");
+    const rankList = document.getElementById("rankList");
 
     studentName.value = localStorage.getItem(nameKey) || "";
     localStorage.setItem(storageKey, playerId);
@@ -603,18 +649,23 @@
     document.getElementById("studentModeBtn").addEventListener("click", () => switchRole("student"));
     document.getElementById("joinBtn").addEventListener("click", joinClassroom);
     document.getElementById("submitBtn").addEventListener("click", submitAnswer);
-    document.getElementById("copyJoinUrlBtn").addEventListener("click", () => copyText(joinUrlInput.value));
+    document.getElementById("copyJoinUrlBtn").addEventListener("click", () => copyText(joinUrl.value));
+    document.getElementById("showRankBtn").addEventListener("click", () => openRankModal(currentSnapshot ? currentSnapshot.players : []));
+    document.getElementById("closeRankBtn").addEventListener("click", closeRankModal);
     document.getElementById("startBtn").addEventListener("click", () => teacherAction("start"));
     document.getElementById("settleBtn").addEventListener("click", () => teacherAction("settle"));
     document.getElementById("nextBtn").addEventListener("click", () => teacherAction("next"));
-    document.getElementById("rankBtn").addEventListener("click", () => teacherAction("leaderboard"));
     document.getElementById("finishBtn").addEventListener("click", () => teacherAction("finish"));
     document.getElementById("resetBtn").addEventListener("click", () => teacherAction("reset"));
-    musicBtn.addEventListener("click", toggleMusic);
+    musicToggleBtn.addEventListener("click", toggleMusicMute);
+
+    ["click", "touchstart", "keydown"].forEach((eventName) => {
+      window.addEventListener(eventName, ensureMusicAutoStart, { once: true });
+    });
 
     switchRole(role);
     refreshState();
-    setInterval(refreshState, 1500);
+    setInterval(refreshState, 1600);
 
     function switchRole(nextRole) {
       role = nextRole;
@@ -629,81 +680,100 @@
         currentSnapshot = data.snapshot;
         renderSnapshot();
       } catch (error) {
-        phaseText.textContent = "课堂连接失败";
-        tipText.textContent = "当前链接可能还在冷启动，或者服务刚部署完。请刷新后再试。";
+        phasePill.textContent = "连接失败";
+        questionPrompt.textContent = "当前服务可能还在冷启动，请稍后刷新。";
       }
     }
 
     function renderSnapshot() {
       if (!currentSnapshot) return;
-
+      const idx = currentSnapshot.questionIndex || 0;
       const question = currentSnapshot.currentQuestion;
-      const questionIndex = currentSnapshot.questionIndex || 0;
-      const story = STORYLINES[questionIndex] || STORYLINES[0];
+      const chapter = CHAPTERS[idx] || CHAPTERS[0];
 
-      phaseText.textContent = phaseLabel(currentSnapshot.phase);
-      questionText.textContent = question ? question.title : "等待教师开启穿越";
-      tipText.textContent = phaseHint(currentSnapshot.phase);
-      document.getElementById("chapterTitle").textContent = story.title;
-      document.getElementById("chapterText").textContent = story.text;
-      document.getElementById("questionNo").textContent = String(questionIndex + 1);
-      document.getElementById("playerCount").textContent = String(currentSnapshot.playerCount || 0);
-      document.getElementById("submittedCount").textContent = String(currentSnapshot.submittedCount || 0);
+      phasePill.textContent = phaseLabel(currentSnapshot.phase);
+      chapterPill.textContent = "第 " + (idx + 1) + " 章";
+      chapterLabel.textContent = chapter.label;
+      storyTitle.textContent = chapter.title;
+      storyDesc.textContent = chapter.desc;
+      questionTitle.textContent = question ? question.title : "等待教师开启第一章";
+      questionPrompt.textContent = question ? (question.prompt || "请根据剧情作答。") : "教师开启后，题目会出现在这里。";
+      progressText.textContent = "当前进度：" + phaseLabel(currentSnapshot.phase);
+      playerCountText.textContent = "当前在线：" + (currentSnapshot.playerCount || 0) + " 人";
+      sideHint.textContent = currentSnapshot.phase === "leaderboard" || currentSnapshot.phase === "finished"
+        ? "当前适合展示成绩弹窗。你也可以点击“查看排名”快速查看全班结果。"
+        : "主界面现在只保留剧情与题目，让学生专注在李清照的人生体验中。";
 
-      const joinUrl = currentSnapshot.joinUrls && currentSnapshot.joinUrls[0] ? currentSnapshot.joinUrls[0] : location.origin + "/";
-      joinUrlInput.value = joinUrl;
-      qrImage.src = "/api/qrcode?text=" + encodeURIComponent(joinUrl);
-      qrImage.classList.remove("hidden");
+      const publicUrl = currentSnapshot.joinUrls && currentSnapshot.joinUrls[0] ? currentSnapshot.joinUrls[0] : location.origin + "/";
+      joinUrl.value = publicUrl;
 
-      renderRanking(currentSnapshot.players || []);
-      renderStudentBox();
+      renderQuestion(question);
+      renderStudentState();
+
+      if (currentSnapshot.phase === "leaderboard" || currentSnapshot.phase === "finished") {
+        openRankModal(currentSnapshot.players || []);
+      }
     }
 
-    function renderRanking(players) {
-      if (!players.length) {
-        ranking.innerHTML = '<li><span class="rank-no">-</span><div>还没有学生进入</div><div class="score">0</div></li>';
+    function renderQuestion(question) {
+      selectedChoice = "";
+      choiceGrid.innerHTML = "";
+      answerInput.value = "";
+
+      if (!question) {
+        choiceArea.classList.add("hidden");
         return;
       }
-      ranking.innerHTML = players.map((player, index) => {
-        return '<li>' +
-          '<span class="rank-no">' + (index + 1) + '</span>' +
-          '<div><strong>' + escapeHtml(player.name) + '</strong><div style="color:#746154;font-size:13px;line-height:1.7;">答对 ' + (player.correctCount || 0) + ' 章试炼</div></div>' +
-          '<div class="score">' + (player.score || 0) + '</div>' +
-          '</li>';
-      }).join("");
+
+      if (Array.isArray(question.options) && question.options.length) {
+        question.options.forEach((option) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice";
+          btn.textContent = option;
+          btn.addEventListener("click", () => {
+            selectedChoice = option;
+            [...choiceGrid.children].forEach((node) => node.classList.remove("active"));
+            btn.classList.add("active");
+          });
+          choiceGrid.appendChild(btn);
+        });
+        textAnswerWrap.classList.add("hidden");
+      } else {
+        textAnswerWrap.classList.remove("hidden");
+      }
     }
 
-    function renderStudentBox() {
+    function renderStudentState() {
       const me = (currentSnapshot.players || []).find((item) => item.playerId === playerId);
-      const score = me ? (me.score || 0) : 0;
-      identityText.textContent = me ? ("当前角色：" + me.name) : "尚未入卷";
-      scoreText.textContent = "词魂值 " + score;
-      studentIdHint.value = me ? (me.name + " / 词魂值 " + score) : "还未进入课堂";
-      answerArea.classList.toggle("hidden", !me);
-      document.getElementById("submitBtn").disabled = !currentSnapshot || currentSnapshot.phase !== "question";
-      answerInput.disabled = !currentSnapshot || currentSnapshot.phase !== "question";
+      choiceArea.classList.toggle("hidden", !me);
+      document.getElementById("submitBtn").disabled = !me || currentSnapshot.phase !== "question";
+      answerInput.disabled = currentSnapshot.phase !== "question";
+      [...choiceGrid.children].forEach((node) => {
+        node.disabled = currentSnapshot.phase !== "question";
+      });
 
       if (!me) {
         studentStatus.className = "status";
-        studentStatus.textContent = "请先输入姓名，进入这一场穿越。";
+        studentStatus.textContent = "请先输入姓名，进入剧情。";
         return;
       }
 
       if (currentSnapshot.phase === "lobby") {
         studentStatus.className = "status";
-        studentStatus.textContent = "你已进入词境，请等待教师开启本章。";
+        studentStatus.textContent = "你已进入游戏，请等待教师开启本章。";
       } else if (currentSnapshot.phase === "question") {
         studentStatus.className = "status";
-        studentStatus.textContent = "本章已开启，请尽快完成作答。";
+        studentStatus.textContent = "本章正在进行，请作答或作出选择。";
       } else if (currentSnapshot.phase === "review") {
         studentStatus.className = "status good";
-        studentStatus.textContent = "本章已经结算，等待进入下一章。";
-      } else if (currentSnapshot.phase === "leaderboard") {
-        studentStatus.className = "status good";
-        studentStatus.textContent = "教师正在展示词魁金榜。";
+        studentStatus.textContent = "本章已结算，请等待下一章。";
       } else if (currentSnapshot.phase === "finished") {
         studentStatus.className = "status good";
-        studentStatus.textContent = "本场穿越已结束。";
+        studentStatus.textContent = "本场剧情已结束，最终排名已可查看。";
+      } else {
+        studentStatus.className = "status";
+        studentStatus.textContent = "课堂状态已更新。";
       }
     }
 
@@ -711,7 +781,7 @@
       const name = studentName.value.trim();
       if (!name) {
         studentStatus.className = "status bad";
-        studentStatus.textContent = "请先填写角色名。";
+        studentStatus.textContent = "请先输入姓名。";
         return;
       }
       try {
@@ -721,28 +791,32 @@
         });
         localStorage.setItem(nameKey, name);
         studentStatus.className = "status good";
-        studentStatus.textContent = "已顺利进入词境。";
+        studentStatus.textContent = "已进入剧情，等待开始。";
         refreshState();
       } catch (error) {
         studentStatus.className = "status bad";
-        studentStatus.textContent = error.message || "进入课堂失败。";
+        studentStatus.textContent = error.message || "进入失败。";
       }
     }
 
     async function submitAnswer() {
-      const answer = answerInput.value.trim();
+      const question = currentSnapshot && currentSnapshot.currentQuestion;
+      if (!question) return;
+
+      const answer = question.options && question.options.length ? selectedChoice : answerInput.value.trim();
       if (!answer) {
         studentStatus.className = "status bad";
-        studentStatus.textContent = "请先写下你的回答。";
+        studentStatus.textContent = question.options && question.options.length ? "请先选择一个答案。" : "请先输入你的回答。";
         return;
       }
+
       try {
         await api("/api/answer", {
           method: "POST",
           body: JSON.stringify({ playerId, answer })
         });
         studentStatus.className = "status good";
-        studentStatus.textContent = "卷轴已提交，等待教师结算。";
+        studentStatus.textContent = "本章答案已提交。";
         refreshState();
       } catch (error) {
         studentStatus.className = "status bad";
@@ -765,6 +839,30 @@
       }
     }
 
+    function openRankModal(players) {
+      renderRankList(players || []);
+      rankModal.classList.remove("hidden");
+    }
+
+    function closeRankModal() {
+      rankModal.classList.add("hidden");
+    }
+
+    function renderRankList(players) {
+      const sorted = [...players].sort((a, b) => (b.score || 0) - (a.score || 0) || (a.joinedAt || 0) - (b.joinedAt || 0));
+      if (!sorted.length) {
+        rankList.innerHTML = '<li><span class="rank-no">-</span><div>暂无数据</div><div class="rank-score">0</div></li>';
+        return;
+      }
+      rankList.innerHTML = sorted.map((player, index) => (
+        '<li>' +
+          '<span class="rank-no">' + (index + 1) + '</span>' +
+          '<div><strong>' + escapeHtml(player.name) + '</strong><div style="color:#6f5c50;font-size:13px;line-height:1.7;">完成 ' + (player.submittedCount || 0) + ' 章</div></div>' +
+          '<div class="rank-score">' + (player.score || 0) + '</div>' +
+        '</li>'
+      )).join("");
+    }
+
     async function api(url, options = {}) {
       const response = await fetch(url, {
         headers: { "Content-Type": "application/json" },
@@ -783,7 +881,7 @@
       try {
         await navigator.clipboard.writeText(text);
         teacherStatus.className = "status good";
-        teacherStatus.textContent = "学生入口链接已复制。";
+        teacherStatus.textContent = "学生链接已复制。";
       } catch {
         teacherStatus.className = "status bad";
         teacherStatus.textContent = "复制失败，请手动复制。";
@@ -793,100 +891,100 @@
     function phaseLabel(phase) {
       const map = {
         lobby: "待开启",
-        question: "试炼进行中",
-        review: "本章已结算",
-        leaderboard: "金榜展示中",
-        finished: "穿越已结束"
+        question: "作答中",
+        review: "已结算",
+        leaderboard: "成绩展示",
+        finished: "已结束"
       };
-      return map[phase] || "课堂进行中";
-    }
-
-    function phaseHint(phase) {
-      const map = {
-        lobby: "教师尚未开启这一章，请做好入场准备。",
-        question: "请在规定时间内作答，提交后等待结算。",
-        review: "这一章已经结束，词魂值正在统计。",
-        leaderboard: "请留意右侧金榜，看看谁暂时位列词魁。",
-        finished: "本场剧情已经完结，可以公布最终成绩。"
-      };
-      return map[phase] || "课堂状态会自动同步。";
+      return map[phase] || "进行中";
     }
 
     function teacherActionLabel(action) {
       const map = {
-        start: "本章试炼已经开启。",
-        settle: "本章已经结算。",
+        start: "本章已开始。",
+        settle: "本章已结算。",
         next: "已切换到下一章。",
-        leaderboard: "已切换到金榜展示。",
-        finish: "本场穿越已经结束。",
-        reset: "本场数据已重置。"
+        finish: "本场已结束。",
+        reset: "已重置整场课堂。"
       };
       return map[action] || "操作完成。";
     }
 
-    async function toggleMusic() {
-      if (!musicEnabled) {
+    async function ensureMusicAutoStart() {
+      if (musicStarted) return;
+      musicStarted = true;
+      try {
         await startMusic();
-      } else {
-        stopMusic();
-      }
+      } catch {}
     }
 
     async function startMusic() {
+      if (musicMuted) return;
       if (!audioCtx) {
         audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       }
       if (audioCtx.state === "suspended") {
         await audioCtx.resume();
       }
+      stopMusicNodes();
 
-      stopMusic();
+      const master = audioCtx.createGain();
+      master.gain.value = 0.05;
+      master.connect(audioCtx.destination);
 
-      const output = audioCtx.createGain();
-      output.gain.value = 0.06;
-      output.connect(audioCtx.destination);
+      const now = audioCtx.currentTime + 0.1;
+      const melody = [523.25, 659.25, 698.46, 783.99, 698.46, 659.25, 587.33, 523.25];
+      const droneFreqs = [196, 146.83];
 
-      const drone = audioCtx.createOscillator();
-      const droneGain = audioCtx.createGain();
-      drone.type = "triangle";
-      drone.frequency.value = 196;
-      droneGain.gain.value = 0.26;
-      drone.connect(droneGain);
-      droneGain.connect(output);
-      drone.start();
-
-      const notes = [392, 440, 523.25, 587.33, 659.25, 587.33, 523.25, 440];
-      const startAt = audioCtx.currentTime + 0.12;
-      notes.forEach((freq, index) => {
+      droneFreqs.forEach((freq) => {
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         osc.type = "triangle";
         osc.frequency.value = freq;
-        const t = startAt + index * 1.35;
-        gain.gain.setValueAtTime(0.0001, t);
-        gain.gain.linearRampToValueAtTime(0.18, t + 0.18);
-        gain.gain.exponentialRampToValueAtTime(0.0001, t + 1.1);
+        gain.gain.value = 0.16;
         osc.connect(gain);
-        gain.connect(output);
-        osc.start(t);
-        osc.stop(t + 1.25);
-        musicNodes.push(osc);
-        musicNodes.push(gain);
+        gain.connect(master);
+        osc.start();
+        musicNodes.push(osc, gain);
       });
 
-      const loop = setTimeout(() => {
-        if (musicEnabled) {
+      melody.forEach((freq, index) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        const t = now + index * 1.15;
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.linearRampToValueAtTime(0.16, t + 0.16);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.95);
+        osc.connect(gain);
+        gain.connect(master);
+        osc.start(t);
+        osc.stop(t + 1.08);
+        musicNodes.push(osc, gain);
+      });
+
+      const timer = setTimeout(() => {
+        if (!musicMuted) {
           startMusic();
         }
-      }, 10800);
-
-      musicNodes.push(drone, droneGain, output, { stop: () => clearTimeout(loop) });
-      musicEnabled = true;
-      musicBtn.textContent = "关闭古风乐声";
-      musicBtn.classList.add("music-on");
+      }, 9800);
+      musicNodes.push(master, { stop: () => clearTimeout(timer) });
+      musicToggleBtn.textContent = "关闭音乐";
     }
 
-    function stopMusic() {
+    function toggleMusicMute() {
+      musicMuted = !musicMuted;
+      if (musicMuted) {
+        stopMusicNodes();
+        musicToggleBtn.textContent = "开启音乐";
+      } else {
+        musicToggleBtn.textContent = "关闭音乐";
+        startMusic();
+      }
+    }
+
+    function stopMusicNodes() {
       musicNodes.forEach((node) => {
         if (node && typeof node.stop === "function") {
           try { node.stop(); } catch {}
@@ -896,9 +994,6 @@
         }
       });
       musicNodes = [];
-      musicEnabled = false;
-      musicBtn.textContent = "开启古风乐声";
-      musicBtn.classList.remove("music-on");
     }
 
     function escapeHtml(value) {
